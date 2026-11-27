@@ -192,6 +192,27 @@ const DEFAULT_TOPICS_DATA = [
     `,
     scenario: {
       title: "🍽️ Antre di Kantin",
+      illustration: `<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi antre di kantin sekolah">
+        <rect width="600" height="200" fill="#FFFDF7"/>
+        <rect x="0" y="150" width="600" height="50" fill="#FDE68A"/>
+        <rect x="30" y="30" width="170" height="120" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+        <rect x="30" y="30" width="170" height="32" rx="10" fill="#F59E0B"/>
+        <text x="115" y="51" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#FFF">KANTIN SEKOLAH</text>
+        <rect x="55" y="105" width="120" height="45" fill="#D97706" rx="6"/>
+        <circle cx="115" cy="85" r="14" fill="#FDBA74"/>
+        <path d="M97 105 Q115 95 133 105" fill="#3B82F6"/>
+        <circle cx="240" cy="95" r="15" fill="#FDE047"/>
+        <rect x="226" y="112" width="28" height="38" rx="8" fill="#EF4444"/>
+        <text x="240" y="172" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#DC2626">Doni (Menyerobot)</text>
+        <circle cx="330" cy="95" r="15" fill="#FDBA74"/>
+        <rect x="316" y="112" width="28" height="38" rx="8" fill="#4A6FA5"/>
+        <circle cx="400" cy="95" r="15" fill="#FED7AA"/>
+        <rect x="386" y="112" width="28" height="38" rx="8" fill="#10B981"/>
+        <circle cx="470" cy="95" r="15" fill="#FDBA74"/>
+        <rect x="456" y="112" width="28" height="38" rx="8" fill="#8B5CF6"/>
+        <text x="400" y="172" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#35537D">Teman-teman Mengantre Tertib</text>
+        <path d="M265 85 L295 85" stroke="#EF4444" stroke-width="3" stroke-dasharray="4 3"/>
+      </svg>`,
       story: "Saat jam istirahat, siswa sedang mengantre di kantin sekolah. Seorang siswa bernama Doni menyerobot antrean karena ingin segera membeli makanan. Teman-teman yang sudah mengantre merasa kesal, tetapi tidak ada yang berani menegur Doni."
     },
     questions: [
@@ -253,6 +274,30 @@ const DEFAULT_TOPICS_DATA = [
     `,
     scenario: {
       title: "📚 Buku Perpustakaan",
+      illustration: `<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perpustakaan sekolah">
+        <rect width="600" height="200" fill="#F0F9FF"/>
+        <rect x="0" y="155" width="600" height="45" fill="#E0F2FE"/>
+        <rect x="35" y="25" width="140" height="130" rx="8" fill="#B45309"/>
+        <rect x="45" y="38" width="120" height="28" fill="#78350F"/>
+        <rect x="50" y="42" width="14" height="24" fill="#EF4444"/>
+        <rect x="68" y="42" width="14" height="24" fill="#3B82F6"/>
+        <rect x="86" y="42" width="14" height="24" fill="#10B981"/>
+        <rect x="45" y="80" width="120" height="28" fill="#78350F"/>
+        <rect x="52" y="84" width="14" height="24" fill="#F59E0B"/>
+        <rect x="70" y="84" width="14" height="24" fill="#8B5CF6"/>
+        <rect x="240" y="115" width="160" height="40" rx="6" fill="#D97706"/>
+        <circle cx="290" cy="85" r="15" fill="#FDBA74"/>
+        <rect x="275" y="102" width="30" height="26" rx="6" fill="#4A6FA5"/>
+        <rect x="320" y="100" width="36" height="8" rx="2" fill="#EF4444"/>
+        <rect x="322" y="92" width="32" height="8" rx="2" fill="#3B82F6"/>
+        <rect x="324" y="84" width="28" height="8" rx="2" fill="#10B981"/>
+        <text x="320" y="175" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#1E40AF">Raka membawa banyak buku</text>
+        <circle cx="480" cy="95" r="15" fill="#FED7AA"/>
+        <rect x="466" y="112" width="28" height="38" rx="8" fill="#64748B"/>
+        <circle cx="535" cy="95" r="15" fill="#FDBA74"/>
+        <rect x="521" y="112" width="28" height="38" rx="8" fill="#94A3B8"/>
+        <text x="508" y="175" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#475569">Teman menunggu giliran</text>
+      </svg>`,
       story: "Saat jam literasi, kelas V mendapat kesempatan menggunakan buku-buku dari perpustakaan. Raka mengambil beberapa buku sekaligus dan tidak mau meminjamkannya kepada teman lain. Ia beralasan ingin membaca semuanya karena sedang menyukai cerita tersebut. Akibatnya, beberapa siswa belum mendapatkan kesempatan membaca."
     },
     questions: [
@@ -315,6 +360,21 @@ const DEFAULT_TOPICS_DATA = [
     `,
     scenario: {
       title: "🧹 Jadwal Piket Kelas",
+      illustration: `<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi piket kelas">
+        <rect width="600" height="200" fill="#F0FDF4"/>
+        <rect x="0" y="155" width="600" height="45" fill="#DCFCE7"/>
+        <rect x="190" y="25" width="220" height="80" rx="8" fill="#166534" stroke="#92400E" stroke-width="6"/>
+        <text x="300" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#FFF">JADWAL PIKET KELAS V</text>
+        <circle cx="140" cy="95" r="15" fill="#FDBA74"/>
+        <rect x="126" y="112" width="28" height="38" rx="8" fill="#3B82F6"/>
+        <line x1="160" y1="90" x2="175" y2="150" stroke="#92400E" stroke-width="4"/>
+        <rect x="166" y="146" width="20" height="10" rx="2" fill="#F59E0B"/>
+        <text x="150" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#1E3A8A">Menyapu &amp; Mengepel</text>
+        <circle cx="445" cy="95" r="15" fill="#FED7AA"/>
+        <rect x="431" y="112" width="28" height="38" rx="8" fill="#F59E0B"/>
+        <rect x="395" y="75" width="22" height="12" rx="3" fill="#CBD5E1"/>
+        <text x="445" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#B45309">Hanya Menghapus Papan</text>
+      </svg>`,
       story: "Kelompok piket mendapat tugas membersihkan kelas setelah pulang sekolah. Ada anggota kelompok yang selalu memilih tugas ringan seperti menghapus papan tulis, sedangkan teman lainnya harus menyapu dan mengepel lantai. Hal ini terjadi berulang kali sehingga beberapa anggota merasa tidak adil."
     },
     questions: [
@@ -367,6 +427,21 @@ const DEFAULT_TOPICS_DATA = [
     `,
     scenario: {
       title: "⚽ Berbagi Lapangan Sekolah",
+      illustration: `<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi musyawarah kegiatan Jumat">
+        <rect width="600" height="200" fill="#ECFDF5"/>
+        <rect x="0" y="145" width="600" height="55" fill="#86EFAC"/>
+        <circle cx="520" cy="40" r="22" fill="#FDE047"/>
+        <rect x="40" y="65" width="150" height="70" rx="14" fill="#FFF" stroke="#3B82F6" stroke-width="3"/>
+        <text x="115" y="95" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#1D4ED8">Kelompok A</text>
+        <text x="115" y="116" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="12" fill="#334155">🪁 Permainan Tradisional</text>
+        <rect x="225" y="65" width="150" height="70" rx="14" fill="#FFF" stroke="#F59E0B" stroke-width="3"/>
+        <text x="300" y="95" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#B45309">Kelompok B</text>
+        <text x="300" y="116" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="12" fill="#334155">📖 Membaca Bersama</text>
+        <rect x="410" y="65" width="150" height="70" rx="14" fill="#FFF" stroke="#10B981" stroke-width="3"/>
+        <text x="485" y="95" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#047857">Kelompok C</text>
+        <text x="485" y="116" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="12" fill="#334155">🧹 Kerja Bakti Kelas</text>
+        <text x="300" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#065F46">🤝 Mari Bermusyawarah untuk Kesepakatan Bersama!</text>
+      </svg>`,
       story: "Kelas V akan mengadakan kegiatan bersama pada hari Jumat. Ada beberapa usulan dari tiga kelompok:\n\n• Kelompok A ingin mengadakan permainan tradisional.\n• Kelompok B ingin mengadakan kegiatan membaca bersama.\n• Kelompok C ingin mengadakan kerja bakti membersihkan kelas.\n\nSetiap kelompok merasa usulannya paling menarik. Mereka mulai saling mempertahankan pendapat dan belum menemukan kesepakatan."
     },
     questions: [

@@ -481,8 +481,12 @@ const App = {
 
     const scenarioEl = document.getElementById('scenario-card');
     const storyHTML = topic.scenario.story.replace(/\n/g, '<br>');
+    const illustrationHTML = topic.scenario.illustration
+      ? `<div class="scenario-illustration">${topic.scenario.illustration}</div>`
+      : '';
     scenarioEl.innerHTML = `
       <div class="scenario-title">${topic.scenario.title}</div>
+      ${illustrationHTML}
       <div class="scenario-story">${storyHTML}</div>
     `;
 
@@ -619,8 +623,8 @@ const App = {
       state.streak = 0;
     }
 
-    // Add XP
-    const xpGain = FEEDBACK_MESSAGES[feedbackType].xp + (state.streak >= 3 ? 10 : 0);
+    // Add fair participation XP (tidak menghakimi kualitas pendapat dengan skor rendah)
+    const xpGain = 15 + (state.streak >= 3 ? 10 : 0);
     this.addXP(xpGain);
 
     this.saveState();
@@ -1063,49 +1067,6 @@ const App = {
     document.getElementById('responses-modal').style.display = 'none';
   },
 
-  // ---------- Leaderboard ----------
-  async showLeaderboard() {
-    Sound.play('click');
-    await DB.syncFromServer();
-    const listEl = document.getElementById('leaderboard-list');
-    const sessions = DB.getAllSessions();
-
-    if (sessions.length === 0) {
-      listEl.innerHTML = `
-        <div class="empty-state">
-          <span class="empty-icon">🏆</span>
-          <div class="empty-text">Belum ada skor yang tercatat.</div>
-          <p style="color:var(--text-muted); font-size:0.9rem; margin-top:8px;">Jadilah petualang pertama yang masuk papan skor!</p>
-        </div>
-      `;
-    } else {
-      const sorted = [...sessions].sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 10);
-      const totalTopics = getTopicsData().length;
-      listEl.innerHTML = sorted.map((s, idx) => {
-        const rankBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-        const topCls = idx < 3 ? `top-${idx + 1}` : '';
-        const info = XP.getLevel(s.xp || 0);
-        return `
-          <div class="leaderboard-item ${topCls}">
-            <div class="leaderboard-rank">${rankBadge}</div>
-            <div style="font-size:1.8rem;">${s.avatar || '🦁'}</div>
-            <div style="flex:1;">
-              <div style="font-weight:800; color:var(--text);">${s.players.map(p => this.escapeHTML(p)).join(', ')}</div>
-              <div style="font-size:0.8rem; color:var(--text-light);">${info.emoji} Lv.${info.level} ${info.title} • ${(s.completedTopics || []).length}/${totalTopics} misi</div>
-            </div>
-            <div class="leaderboard-xp">⭐ ${s.xp || 0} XP</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    document.getElementById('leaderboard-modal').style.display = 'flex';
-  },
-
-  closeLeaderboard() {
-    document.getElementById('leaderboard-modal').style.display = 'none';
-  },
-
   // ---------- Download Responses ----------
   downloadResponses() {
     const TOPICS_DATA = getTopicsData();
@@ -1292,13 +1253,11 @@ document.addEventListener('DOMContentLoaded', () => App.init());
 document.addEventListener('click', (e) => {
   if (e.target.classList.contains('modal-overlay')) {
     if (e.target.id === 'responses-modal') App.closeModal();
-    if (e.target.id === 'leaderboard-modal') App.closeLeaderboard();
   }
 });
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     App.closeModal();
-    App.closeLeaderboard();
   }
 });

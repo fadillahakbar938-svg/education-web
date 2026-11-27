@@ -32,14 +32,9 @@
                     <span class="badge badge-bounce" style="--delay:0.1s">🎓 Kelas V SD</span>
                     <span class="badge badge-bounce" style="--delay:0.2s">📖 Bab 2</span>
                 </div>
-                <div class="btn-group">
-                    <button class="btn btn-primary btn-lg pulse-btn glow-btn" onclick="App.goToSetup()">
-                        🚀 Mulai Petualangan
-                    </button>
-                    <button class="btn btn-outline btn-lg" onclick="App.showLeaderboard()">
-                        🏆 Papan Skor
-                    </button>
-                </div>
+                <button class="btn btn-primary btn-lg pulse-btn glow-btn" onclick="App.goToSetup()">
+                    🚀 Mulai Petualangan
+                </button>
                 <p class="helper-text">Website pembelajaran berbasis Game-Based Learning</p>
                 <!-- Sound toggle: floating button -->
                 <button class="sound-toggle" id="sound-toggle" onclick="Sound.toggle()" title="Suara Efek" style="right: 20px;">
@@ -216,20 +211,6 @@
                 <div class="modal-footer">
                     <button class="btn btn-primary" onclick="App.downloadResponses()">📥 Unduh Jawaban</button>
                     <button class="btn btn-secondary" onclick="App.closeModal()">Tutup</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== LEADERBOARD MODAL ==================== -->
-        <div id="leaderboard-modal" class="modal-overlay" style="display:none;">
-            <div class="modal-box">
-                <div class="modal-header">
-                    <h2>🏆 Papan Skor Petualang</h2>
-                    <button class="modal-close" onclick="App.closeLeaderboard()">✕</button>
-                </div>
-                <div class="modal-body" id="leaderboard-list"></div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" onclick="App.closeLeaderboard()">Tutup</button>
                 </div>
             </div>
         </div>
