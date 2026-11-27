@@ -1,0 +1,11 @@
+{
+  "name": "opinquest",
+  "version": "1.0.0",
+  "description": "OPINQUEST — Website Pembelajaran Pendidikan Pancasila Kelas V SD dengan Panel Admin & Database",
+  "scripts": {
+    "dev": "node local-server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
