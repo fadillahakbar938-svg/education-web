@@ -3,7 +3,13 @@
    Digunakan oleh index.html (User) dan admin.html (Admin)
    ============================================================ */
 
-// ========== DATABASE (Server API + localStorage fallback) ==========
+// ========== FIREBASE CONFIG (Opsional untuk Firebase Hosting) ==========
+// Isi dengan URL Firebase Realtime Database kamu, contoh:
+// const FIREBASE_DB_URL = "https://opinquest-sd-default-rtdb.asia-southeast1.firebasedatabase.app";
+// Jika dikosongkan (""), sistem otomatis memakai /api/ (Server Lokal / Vercel).
+const FIREBASE_DB_URL = "";
+
+// ========== DATABASE (Firebase RTDB / Server API + localStorage fallback) ==========
 
 const DB = {
   KEYS: {
@@ -14,7 +20,36 @@ const DB = {
 
   _serverAvailable: false,
 
+  _fbBase() {
+    return (typeof FIREBASE_DB_URL === 'string' ? FIREBASE_DB_URL : '').replace(/\/+$/, '');
+  },
+
+  isFirebase() {
+    return Boolean(this._fbBase());
+  },
+
   async syncFromServer() {
+    if (this.isFirebase()) {
+      try {
+        const res = await fetch(`${this._fbBase()}/opinquest.json`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = (await res.json()) || {};
+        this._serverAvailable = true;
+        const users = data.users ? Object.values(data.users) : [];
+        const sessions = data.sessions ? Object.values(data.sessions) : [];
+        localStorage.setItem(this.KEYS.USERS, JSON.stringify(users));
+        localStorage.setItem(this.KEYS.SESSIONS, JSON.stringify(sessions));
+        if (data.customQuestions) {
+          localStorage.setItem(this.KEYS.CUSTOM_QUESTIONS, JSON.stringify(data.customQuestions));
+        } else {
+          localStorage.removeItem(this.KEYS.CUSTOM_QUESTIONS);
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     if (window.location.protocol === 'file:') return false;
     try {
       const res = await fetch('/api/data', { cache: 'no-store' });
@@ -35,7 +70,7 @@ const DB = {
   },
 
   _postAPI(url, method, body) {
-    if (window.location.protocol === 'file:') return;
+    if (window.location.protocol === 'file:' && !url.startsWith('http')) return;
     fetch(url, {
       method,
       headers: { 'Content-Type': 'application/json' },
@@ -53,14 +88,17 @@ const DB = {
 
   saveUser(session) {
     const users = this.getAllUsers();
+    const touchedUsers = [];
     session.players.forEach(player => {
       const existing = users.find(u => u.name.toLowerCase() === player.toLowerCase());
       if (existing) {
         existing.lastPlayed = new Date().toISOString();
         existing.totalSessions++;
+        if (!Array.isArray(existing.sessions)) existing.sessions = [];
         existing.sessions.push(session.id);
+        touchedUsers.push(existing);
       } else {
-        users.push({
+        const newUser = {
           id: 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
           name: player,
           avatar: session.avatar || '🦁',
@@ -68,10 +106,20 @@ const DB = {
           lastPlayed: new Date().toISOString(),
           totalSessions: 1,
           sessions: [session.id]
-        });
+        };
+        users.push(newUser);
+        touchedUsers.push(newUser);
       }
     });
     localStorage.setItem(this.KEYS.USERS, JSON.stringify(users));
+
+    if (this.isFirebase()) {
+      touchedUsers.forEach(u => {
+        this._postAPI(`${this._fbBase()}/opinquest/users/${encodeURIComponent(u.id)}.json`, 'PUT', u);
+      });
+      return;
+    }
+
     this._postAPI('/api/users', 'POST', {
       players: session.players,
       avatar: session.avatar || '🦁',
@@ -83,6 +131,12 @@ const DB = {
     let users = this.getAllUsers();
     users = users.filter(u => u.id !== userId);
     localStorage.setItem(this.KEYS.USERS, JSON.stringify(users));
+
+    if (this.isFirebase()) {
+      this._postAPI(`${this._fbBase()}/opinquest/users/${encodeURIComponent(userId)}.json`, 'DELETE');
+      return;
+    }
+
     this._postAPI('/api/users/' + encodeURIComponent(userId), 'DELETE');
   },
 
@@ -102,6 +156,12 @@ const DB = {
       sessions.push(sessionData);
     }
     localStorage.setItem(this.KEYS.SESSIONS, JSON.stringify(sessions));
+
+    if (this.isFirebase()) {
+      this._postAPI(`${this._fbBase()}/opinquest/sessions/${encodeURIComponent(sessionData.id)}.json`, 'PUT', sessionData);
+      return;
+    }
+
     this._postAPI('/api/sessions', 'POST', sessionData);
   },
 
@@ -124,6 +184,13 @@ const DB = {
   clearAllData() {
     localStorage.removeItem(this.KEYS.USERS);
     localStorage.removeItem(this.KEYS.SESSIONS);
+
+    if (this.isFirebase()) {
+      this._postAPI(`${this._fbBase()}/opinquest/users.json`, 'DELETE');
+      this._postAPI(`${this._fbBase()}/opinquest/sessions.json`, 'DELETE');
+      return;
+    }
+
     this._postAPI('/api/data', 'DELETE');
   },
 
@@ -136,11 +203,23 @@ const DB = {
 
   saveCustomQuestions(data) {
     localStorage.setItem(this.KEYS.CUSTOM_QUESTIONS, JSON.stringify(data));
+
+    if (this.isFirebase()) {
+      this._postAPI(`${this._fbBase()}/opinquest/customQuestions.json`, 'PUT', data);
+      return;
+    }
+
     this._postAPI('/api/questions', 'POST', { customQuestions: data });
   },
 
   resetCustomQuestions() {
     localStorage.removeItem(this.KEYS.CUSTOM_QUESTIONS);
+
+    if (this.isFirebase()) {
+      this._postAPI(`${this._fbBase()}/opinquest/customQuestions.json`, 'DELETE');
+      return;
+    }
+
     this._postAPI('/api/questions', 'DELETE');
   }
 };

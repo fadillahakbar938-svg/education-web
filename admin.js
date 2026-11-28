@@ -27,13 +27,20 @@ const Admin = {
   },
 
   async loadNetworkInfo() {
+    const banner = document.getElementById('admin-network-banner');
+    const links = document.getElementById('admin-network-links');
+    if (!banner || !links) return;
+
+    if (DB.isFirebase()) {
+      links.innerHTML = `<code>${window.location.origin}</code><div style="font-size:0.82rem; font-weight:600; margin-top:6px;"><span style="color:#276749;">✅ Database Firebase Realtime Aktif (Permanen)</span></div>`;
+      banner.style.display = 'block';
+      return;
+    }
+
     try {
       const res = await fetch('/api/info');
       if (!res.ok) return;
       const info = await res.json();
-      const banner = document.getElementById('admin-network-banner');
-      const links = document.getElementById('admin-network-links');
-      if (!banner || !links) return;
 
       if (info.mode === 'vercel') {
         let storageBadge = '<span style="color:#C05621;">⚠️ Mode Sementara — Tambahkan SUPABASE_URL &amp; SUPABASE_SERVICE_ROLE_KEY di Environment Variables Vercel agar data permanen</span>';

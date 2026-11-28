@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "api/**",
+      "local-server.js",
+      "package.json",
+      "vercel.json",
+      "supabase-setup.sql",
+      "database.json"
+    ]
+  }
+}
