@@ -36,9 +36,12 @@ const Admin = {
       if (!banner || !links) return;
 
       if (info.mode === 'vercel') {
-        const storageBadge = info.storage === 'upstash-redis'
-          ? '<span style="color:#276749;">✅ Database Upstash Redis Aktif (Permanen)</span>'
-          : '<span style="color:#C05621;">⚠️ Mode Sementara — Hubungkan Upstash Redis di Vercel Storage agar data permanen</span>';
+        let storageBadge = '<span style="color:#C05621;">⚠️ Mode Sementara — Tambahkan SUPABASE_URL &amp; SUPABASE_SERVICE_ROLE_KEY di Environment Variables Vercel agar data permanen</span>';
+        if (info.storage === 'supabase') {
+          storageBadge = '<span style="color:#276749;">✅ Database Supabase Aktif (Permanen)</span>';
+        } else if (info.storage === 'upstash-redis') {
+          storageBadge = '<span style="color:#276749;">✅ Database Upstash Redis Aktif (Permanen)</span>';
+        }
         links.innerHTML = `<code>${window.location.origin}</code><div style="font-size:0.82rem; font-weight:600; margin-top:6px;">${storageBadge}</div>`;
         banner.style.display = 'block';
       } else if (info.ips && info.ips.length > 0) {
