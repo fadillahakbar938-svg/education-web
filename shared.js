@@ -7,7 +7,7 @@
 // Isi dengan URL Firebase Realtime Database kamu, contoh:
 // const FIREBASE_DB_URL = "https://opinquest-sd-default-rtdb.asia-southeast1.firebasedatabase.app";
 // Jika dikosongkan (""), sistem otomatis memakai /api/ (Server Lokal / Vercel).
-const FIREBASE_DB_URL = "";
+const FIREBASE_DB_URL = "https://opinquest-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 // ========== DATABASE (Firebase RTDB / Server API + localStorage fallback) ==========
 
